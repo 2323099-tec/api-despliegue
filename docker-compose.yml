@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: api_topicos_isc
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - APP_NAME=API Inventario - Contenedor Docker
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
